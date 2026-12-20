@@ -12,6 +12,8 @@ Makes API calls to weather.gov API for the weather forcast.
 Pass `cache_settings={"from_cache": True}` to `RupertWeather` to read cached
 responses. The dictionary is optional, and omitted keys default to
 `from_cache=False`, `to_cache=False`, and `cache_dir="cache"`.
+The same cache settings are supported by `AirNow` and handled by the shared
+`RupertAPIClient` base class.
 Endpoint discovery uses a location-specific filename such as
 `points_1.0_-2.0.json`. A legacy `points.json` must be renamed for the
 corresponding coordinates before it can be read.
