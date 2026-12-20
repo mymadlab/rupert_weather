@@ -55,7 +55,7 @@ class AirNow():
 		"""
 		Retrieve the current air quality forecasts.
 		"""
-		raw_forecasts = self._get_data(f"https://www.airnowapi.org/aq/forecast/current/?format=application/json&latitude={self.latitude}&longitude={self.longitude}&API_KEY={self.api_key}")
+		raw_forecasts = self._get_data(f"https://www.airnowapi.org/aq/forecast/current/?format=application/json&latitude={self.latitude}&longitude={self.longitude}&API_KEY={self.api_key}", "forecast_current")
 		forecasts = {}
 		for forecast in raw_forecasts:
 			date = forecast.get("dateValid", "1977-01-01")
@@ -114,7 +114,7 @@ class AirNow():
 			return json.load(file)
    
 	@beartype
-	def __out_to_cache(self, filename: str, data: dict) -> None:
+	def __out_to_cache(self, filename: str, data: list) -> None:
 		"""
 		Save air quality data to a cached JSON file.
 		Args:
