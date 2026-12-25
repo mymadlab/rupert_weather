@@ -54,7 +54,7 @@ class RupertWeather(RupertAPIClient):
 			detailed_forecast = period.get("detailedForecast", "Error")
 			period_name = period.get("name", "Error")
 			probability_of_precipitation = period.get("probabilityOfPrecipitation", {}).get("value", "Error")
-			if date not in days:
+			if date_iso not in days:
 				high = period.get("temperature", "Error")
 				low = period.get("temperature", "Error")
 				days[date_iso] = {
