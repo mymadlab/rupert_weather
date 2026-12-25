@@ -17,3 +17,9 @@ The same cache settings are supported by `AirNow` and handled by the shared
 Endpoint discovery uses a location-specific filename such as
 `points_1.0_-2.0.json`. A legacy `points.json` must be renamed for the
 corresponding coordinates before it can be read.
+
+## Shared HTTP client
+
+Pass `headers={"Accept": "application/json"}` to add request headers.
+Include `"User-Agent"` in `headers` to override the default. If omitted, the
+`User-Agent` header defaults to `Mymadlab Weather: bryce@mymadlab.net`.

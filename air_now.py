@@ -11,25 +11,31 @@ class AirNow(RupertAPIClient):
 
 	@beartype
 	def __init__(
-		self, latitude: float, longitude: float, user_agent: str, cache_settings: Optional[CacheSettings] = None, api_key: str = ""
+		self,
+		latitude: float,
+		longitude: float,
+		cache_settings: Optional[CacheSettings] = None,
+		api_key: str = "",
+		headers: Optional[dict[str, str]] = None,
 	) -> None:
 		"""Initialize the AirNow client.
 
 		Args:
 			latitude: Latitude for the requested location.
 			longitude: Longitude for the requested location.
-			user_agent: Product and contact information sent in the User-Agent header.
 			cache_settings: Optional cache configuration containing ``from_cache``,
 				``to_cache``, and ``cache_dir``.
 			api_key: AirNow API key used for forecast requests.
+			headers: Optional HTTP headers. The User-Agent defaults to
+				``Mymadlab Weather: bryce@mymadlab.net``.
 		"""
 
 		self.api_key = api_key
 		super().__init__(
 			latitude=latitude,
 			longitude=longitude,
-			user_agent=user_agent,
 			cache_settings=cache_settings,
+			headers=headers,
 		)
 
 	def current_forcast(self) -> dict:

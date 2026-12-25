@@ -3,6 +3,7 @@ Shared functionality for Rupert API clients.
 """
 import json
 import os
+from collections.abc import Mapping
 from typing import Optional, TypedDict
 
 import requests
@@ -26,8 +27,8 @@ class RupertAPIClient:
 		self,
 		latitude: float,
 		longitude: float,
-		user_agent: str,
 		cache_settings: Optional[CacheSettings] = None,
+		headers: Optional[Mapping[str, str]] = None,
 	) -> None:
 		settings: CacheSettings = {} if cache_settings is None else cache_settings
 		self.from_cache = settings.get("from_cache", False)
@@ -44,7 +45,16 @@ class RupertAPIClient:
 
 		self.latitude = latitude
 		self.longitude = longitude
-		self.user_agent = user_agent
+		self.headers = {
+			name: value
+			for name, value in (headers.items() if headers is not None else ())
+			if name.lower() != "user-agent"
+		}
+		user_agent = next(
+			(value for name, value in (headers.items() if headers is not None else ()) if name.lower() == "user-agent"),
+			"Mymadlab Weather: bryce@mymadlab.net",
+		)
+		self.headers["User-Agent"] = user_agent
 
 	@beartype
 	def _get_data(self, url: str, cache_key: Optional[str] = None) -> dict | list:
@@ -55,7 +65,7 @@ class RupertAPIClient:
 
 		response = requests.get(
 			url,
-			headers={"User-Agent": self.user_agent},
+			headers=self.headers,
 			timeout=(3.05, 30),
 		)
 		response.raise_for_status()
